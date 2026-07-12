@@ -17,9 +17,11 @@ const HOOK_STYLES = [
 export default function TweetGenerator({
   persona,
   model,
+  userApiKey,
 }: {
   persona: Persona;
   model: string;
+  userApiKey?: string;
 }) {
   const [input, setInput] = useState("");
   const [hookStyle, setHookStyle] = useState("auto");
@@ -27,6 +29,7 @@ export default function TweetGenerator({
     mode: "tweet",
     persona,
     model,
+    userApiKey,
   });
 
   return (

@@ -9,14 +9,19 @@ export default function PersonaSettings({
   model,
   onModelChange,
   models,
+  apiKey,
+  onApiKeyChange,
 }: {
   persona: Persona;
   onChange: (p: Persona) => void;
   model: string;
   onModelChange: (m: string) => void;
   models: string[];
+  apiKey?: string;
+  onApiKeyChange: (key: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [keyVisible, setKeyVisible] = useState(false);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -24,11 +29,37 @@ export default function PersonaSettings({
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between text-sm font-medium text-slate-700"
       >
-        <span>Persona & model settings</span>
+        <span>Settings</span>
         <span className="text-slate-400">{open ? "−" : "+"}</span>
       </button>
       {open && (
         <div className="mt-3 space-y-3">
+          <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              OpenRouter API Key
+              <span className="ml-2 text-xs text-gray-400 font-normal">
+                Get a free key at openrouter.ai/keys
+              </span>
+            </label>
+            <div className="flex gap-2">
+              <input
+                type={keyVisible ? 'text' : 'password'}
+                value={apiKey}
+                onChange={(e) => onApiKeyChange(e.target.value)}
+                placeholder="sk-or-v1-..."
+                className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm font-mono"
+              />
+              <button
+                onClick={() => setKeyVisible(!keyVisible)}
+                className="px-3 py-2 text-xs border border-gray-300 rounded hover:bg-gray-50"
+              >
+                {keyVisible ? 'Hide' : 'Show'}
+              </button>
+            </div>
+            <p className="text-xs text-gray-400 mt-1">
+              Stored in memory only — never sent anywhere except OpenRouter
+            </p>
+          </div>
           <label className="block text-xs font-medium text-slate-500">
             Bio
             <textarea

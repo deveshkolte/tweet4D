@@ -15,12 +15,13 @@ export interface ChatMessage {
 
 export async function callOpenRouter(
   messages: ChatMessage[],
-  model: string = DEFAULT_MODEL
+  model: string = DEFAULT_MODEL,
+  apiKey?: string
 ): Promise<string> {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) {
+  const key = apiKey || process.env.OPENROUTER_API_KEY;
+  if (!key) {
     throw new Error(
-      "OPENROUTER_API_KEY is not set. Copy .env.example to .env.local and add your key."
+      "No API key found. Add your OpenRouter key in the settings panel or set OPENROUTER_API_KEY in .env.local"
     );
   }
 
@@ -33,7 +34,7 @@ export async function callOpenRouter(
   const res = await fetch(OPENROUTER_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
       // Optional attribution headers recommended by OpenRouter.
       "X-Title": "tweet4D",

@@ -24,20 +24,10 @@ interface Body {
   theirReply?: string;
   persona?: Persona;
   model?: string;
+  userApiKey?: string;
 }
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json(
-      {
-        error:
-          "OPENROUTER_API_KEY is not set. Add it to .env.local and restart the dev server.",
-      },
-      { status: 500 }
-    );
-  }
-
   try {
     let body: Body;
     try {
@@ -46,6 +36,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "Invalid JSON in request body." },
         { status: 400 }
+      );
+    }
+
+    const userApiKey = body.userApiKey;
+
+    if (!process.env.OPENROUTER_API_KEY && !userApiKey) {
+      return NextResponse.json(
+        {
+          error:
+            "No API key found. Add your OpenRouter key in the settings panel or set OPENROUTER_API_KEY in .env.local.",
+        },
+        { status: 500 }
       );
     }
 
@@ -96,7 +98,8 @@ export async function POST(req: NextRequest) {
 
     const raw = await callOpenRouter(
       [{ role: "user", content: prompt }],
-      model
+      model,
+      userApiKey
     );
     return NextResponse.json({ result: raw });
   } catch (err: unknown) {

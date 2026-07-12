@@ -13,9 +13,11 @@ interface Args {
   raw?: boolean;
   // Custom parser for reply/other modes that need different splitting logic
   parser?: (raw: string) => Draft[];
+  // User-provided API key override (sent to server, never stored)
+  userApiKey?: string;
 }
 
-export function useGenerate({ mode, persona, model, raw = false, parser }: Args) {
+export function useGenerate({ mode, persona, model, raw = false, parser, userApiKey }: Args) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState<Draft[]>([]);
@@ -40,7 +42,7 @@ export function useGenerate({ mode, persona, model, raw = false, parser }: Args)
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, input, persona, model, ...extra }),
+        body: JSON.stringify({ mode, input, persona, model, userApiKey, ...extra }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Request failed");

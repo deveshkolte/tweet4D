@@ -18,6 +18,7 @@ export default function Home() {
   const [tab, setTab] = useState<Tab>("tweet");
   const [persona, setPersona] = useState<Persona>(DEFAULT_PERSONA);
   const [model, setModel] = useState<string>(DEFAULT_MODEL);
+  const [userApiKey, setUserApiKey] = useState("");
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "tweet", label: "Tweet" },
@@ -44,6 +45,8 @@ export default function Home() {
         model={model}
         onModelChange={setModel}
         models={FREE_MODELS}
+        apiKey={userApiKey}
+        onApiKeyChange={setUserApiKey}
       />
 
       <nav className="mt-6 flex flex-wrap gap-2">
@@ -66,21 +69,21 @@ export default function Home() {
 
       <section className="mt-4">
         {tab === "tweet" && (
-          <TweetGenerator persona={persona} model={model} />
+          <TweetGenerator persona={persona} model={model} userApiKey={userApiKey} />
         )}
         {tab === "reply" && (
-          <ReplyGenerator persona={persona} model={model} />
+          <ReplyGenerator persona={persona} model={model} userApiKey={userApiKey} />
         )}
         {tab === "replyback" && (
-          <ReplyBackGenerator persona={persona} model={model} />
+          <ReplyBackGenerator persona={persona} model={model} userApiKey={userApiKey} />
         )}
-        {tab === "plan" && <GrowthPlan persona={persona} model={model} />}
+        {tab === "plan" && <GrowthPlan persona={persona} model={model} userApiKey={userApiKey} />}
         {tab === "history" && <HistoryViewer />}
         {tab === "besttime" && <BestTime />}
       </section>
 
       <footer className="mt-10 text-center text-xs text-slate-400">
-        Drafts only. Review before posting. Powered by OpenRouter.
+        Drafts only. Review before posting. Add your OpenRouter key in settings for best results.
       </footer>
     </main>
   );

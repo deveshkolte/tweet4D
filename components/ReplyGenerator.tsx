@@ -22,9 +22,11 @@ function parseReplies(rawOutput: string): Array<{reply: string, why: string}> {
 export default function ReplyGenerator({
   persona,
   model,
+  userApiKey,
 }: {
   persona: Persona;
   model: string;
+  userApiKey?: string;
 }) {
   const [input, setInput] = useState("");
   const [intent, setIntent] = useState("add_insight");
@@ -34,6 +36,7 @@ export default function ReplyGenerator({
     persona,
     model,
     raw: true,
+    userApiKey,
   });
 
   async function handleGenerate() {

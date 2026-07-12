@@ -7,9 +7,11 @@ import type { Persona } from "@/lib/prompts";
 export default function GrowthPlan({
   persona,
   model,
+  userApiKey,
 }: {
   persona: Persona;
   model: string;
+  userApiKey?: string;
 }) {
   const [minutes, setMinutes] = useState("30");
   const { loading, error, rawText, generate } = useGenerate({
@@ -17,6 +19,7 @@ export default function GrowthPlan({
     persona,
     model,
     raw: true,
+    userApiKey,
   });
 
   return (

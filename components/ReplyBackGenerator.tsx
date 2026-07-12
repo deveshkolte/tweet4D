@@ -8,9 +8,11 @@ import type { Persona } from "@/lib/prompts";
 export default function ReplyBackGenerator({
   persona,
   model,
+  userApiKey,
 }: {
   persona: Persona;
   model: string;
+  userApiKey?: string;
 }) {
   const [originalTweet, setOriginalTweet] = useState("");
   const [theirReply, setTheirReply] = useState("");
@@ -18,6 +20,7 @@ export default function ReplyBackGenerator({
     mode: "replyback",
     persona,
     model,
+    userApiKey,
   });
 
   return (
