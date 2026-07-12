@@ -21,10 +21,13 @@ export default function Home() {
   const [userApiKey, setUserApiKey] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(true);
 
-  const tabs: { id: Tab; label: string }[] = [
+  const primaryTabs: { id: Tab; label: string }[] = [
     { id: "tweet", label: "Tweet" },
     { id: "reply", label: "Reply" },
     { id: "replyback", label: "Reply-back" },
+  ];
+
+  const secondaryTabs: { id: Tab; label: string }[] = [
     { id: "plan", label: "Growth plan" },
     { id: "history", label: "History" },
     { id: "besttime", label: "Best time" },
@@ -51,20 +54,38 @@ export default function Home() {
         defaultOpen={settingsOpen}
       />
 
-      <nav className="mt-6 flex flex-wrap gap-2">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={
-              tab === t.id
-                ? "px-4 py-2 rounded-full text-sm font-semibold bg-blue-500 text-white shadow-sm transition-all duration-200"
-                : "px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800 transition-all duration-200"
-            }
-          >
-            {t.label}
-          </button>
-        ))}
+      <nav className="mt-6 space-y-2">
+        <div className="flex flex-wrap gap-2">
+          {primaryTabs.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={
+                tab === t.id
+                  ? "px-5 py-2.5 rounded-full text-sm font-semibold bg-blue-500 text-white shadow-md transition-all duration-200"
+                  : "px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-blue-300 hover:text-blue-600 transition-all duration-200"
+              }
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <hr className="border-slate-100" />
+        <div className="flex flex-wrap gap-4">
+          {secondaryTabs.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={
+                tab === t.id
+                  ? "text-xs font-medium text-blue-500 border-b-2 border-blue-500 transition-all duration-200"
+                  : "text-xs font-medium text-gray-400 hover:text-gray-600 transition-all duration-200"
+              }
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </nav>
 
       <TimeBanner />

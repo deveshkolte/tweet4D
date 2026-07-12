@@ -17,7 +17,7 @@ export default function PersonaSettings({
   onChange: (p: Persona) => void;
   model: string;
   onModelChange: (m: string) => void;
-  models: string[];
+  models: Array<{id: string, label: string}>;
   apiKey?: string;
   onApiKeyChange: (key: string) => void;
   defaultOpen?: boolean;
@@ -40,7 +40,7 @@ export default function PersonaSettings({
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Your API Key
               <span className="ml-2 text-xs text-gray-400 font-normal">
-                Get a free key at openrouter.ai
+                openrouter.ai/keys
               </span>
             </label>
             <div className="flex gap-2">
@@ -103,8 +103,8 @@ export default function PersonaSettings({
                 className="mt-1 w-full rounded-md border border-slate-200 p-2 text-sm"
               >
                 {models.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
+                  <option key={m.id} value={m.id}>
+                    {m.label}
                   </option>
                 ))}
               </select>

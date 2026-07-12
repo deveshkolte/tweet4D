@@ -6,7 +6,7 @@ const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 // A free model is used by default. Users can override via the UI or env.
 export const DEFAULT_MODEL =
   process.env.OPENROUTER_DEFAULT_MODEL ||
-  "google/gemini-2.0-flash-exp:free";
+  "openai/gpt-oss-120b:free";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -61,15 +61,14 @@ export async function callOpenRouter(
 }
 
 // A small curated list of solid free models on OpenRouter for the UI picker.
-export const FREE_MODELS = [
-  "google/gemini-2.0-flash-exp:free",
-  "google/gemma-3-27b-it:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "deepseek/deepseek-r1-0528:free",
-  "qwen/qwen3-14b:free",
-  "qwen/qwen3-32b:free",
-  "mistralai/mistral-small-3.2-24b-instruct:free",
-  "microsoft/mai-ds-r1:free",
-  "tngtech/deepseek-r1t-chimera:free",
-  "nvidia/llama-3.3-nemotron-super-49b-v1:free",
+export const FREE_MODELS: { id: string; label: string }[] = [
+  { id: "openai/gpt-oss-120b:free", label: "GPT-OSS 120B — Best overall" },
+  { id: "openai/gpt-oss-20b:free", label: "GPT-OSS 20B — Fast & strong" },
+  { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B — Reliable" },
+  { id: "qwen/qwen3-32b:free", label: "Qwen3 32B — Great reasoning" },
+  { id: "qwen/qwen3-14b:free", label: "Qwen3 14B — Fast" },
+  { id: "nvidia/llama-3.3-nemotron-super-49b-v1:free", label: "NVIDIA Nemotron 49B" },
+  { id: "google/gemma-3-27b-it:free", label: "Gemma 3 27B" },
+  { id: "tngtech/deepseek-r1t-chimera:free", label: "DeepSeek R1T Chimera" },
+  { id: "openrouter/auto", label: "Auto — Let AI pick best model" },
 ];
