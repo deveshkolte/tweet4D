@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       <footer className="mt-10 text-center text-xs text-slate-400">
-        Drafts only. Review before posting. Add your API key in settings for best results.
+        Drafts only — always review before posting.
       </footer>
     </main>
   );

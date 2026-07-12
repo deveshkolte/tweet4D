@@ -41,6 +41,7 @@ export default function TweetGenerator({
         className="h-28 w-full rounded-lg border border-slate-200 p-3 text-sm"
       />
       <div className="mt-2 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-medium text-slate-500">Hook style</span>
         <select
           value={hookStyle}
           onChange={(e) => setHookStyle(e.target.value)}
