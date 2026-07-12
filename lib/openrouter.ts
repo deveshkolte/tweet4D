@@ -6,7 +6,7 @@ const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 // A free model is used by default. Users can override via the UI or env.
 export const DEFAULT_MODEL =
   process.env.OPENROUTER_DEFAULT_MODEL ||
-  "openai/gpt-oss-120b:free";
+  "google/gemini-2.0-flash-exp:free";
 
 export interface ChatMessage {
   role: "system" | "user" | "assistant";
@@ -61,9 +61,14 @@ export async function callOpenRouter(
 
 // A small curated list of solid free models on OpenRouter for the UI picker.
 export const FREE_MODELS = [
-  "openai/gpt-oss-120b:free",
-  "google/gemma-4-31b-it:free",
-  "nvidia/nemotron-3-super-120b-a12b:free",
-  "moonshotai/kimi-k2.6:free",
-  "google/gemma-4-26b-a4b-it:free",
+  "google/gemini-2.0-flash-exp:free",
+  "google/gemma-3-27b-it:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "deepseek/deepseek-r1-0528:free",
+  "qwen/qwen3-14b:free",
+  "qwen/qwen3-32b:free",
+  "mistralai/mistral-small-3.2-24b-instruct:free",
+  "microsoft/mai-ds-r1:free",
+  "tngtech/deepseek-r1t-chimera:free",
+  "nvidia/llama-3.3-nemotron-super-49b-v1:free",
 ];

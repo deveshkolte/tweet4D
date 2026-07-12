@@ -4,8 +4,6 @@ import { useState } from "react";
 import TweetGenerator from "@/components/TweetGenerator";
 import ReplyGenerator from "@/components/ReplyGenerator";
 import ReplyBackGenerator from "@/components/ReplyBackGenerator";
-import ThreadGenerator from "@/components/ThreadGenerator";
-import AccountAnalyzer from "@/components/AccountAnalyzer";
 import GrowthPlan from "@/components/GrowthPlan";
 import BestTime from "@/components/BestTime";
 import HistoryViewer from "@/components/HistoryViewer";
@@ -14,7 +12,7 @@ import PersonaSettings from "@/components/PersonaSettings";
 import { DEFAULT_PERSONA, type Persona } from "@/lib/prompts";
 import { DEFAULT_MODEL, FREE_MODELS } from "@/lib/openrouter";
 
-type Tab = "tweet" | "reply" | "replyback" | "thread" | "analyze" | "plan" | "history" | "besttime";
+type Tab = "tweet" | "reply" | "replyback" | "plan" | "history" | "besttime";
 
 export default function Home() {
   const [tab, setTab] = useState<Tab>("tweet");
@@ -25,8 +23,6 @@ export default function Home() {
     { id: "tweet", label: "Tweet" },
     { id: "reply", label: "Reply" },
     { id: "replyback", label: "Reply-back" },
-    { id: "thread", label: "Thread" },
-    { id: "analyze", label: "Analyze" },
     { id: "plan", label: "Growth plan" },
     { id: "history", label: "History" },
     { id: "besttime", label: "Best time" },
@@ -77,12 +73,6 @@ export default function Home() {
         )}
         {tab === "replyback" && (
           <ReplyBackGenerator persona={persona} model={model} />
-        )}
-        {tab === "thread" && (
-          <ThreadGenerator persona={persona} model={model} />
-        )}
-        {tab === "analyze" && (
-          <AccountAnalyzer persona={persona} model={model} />
         )}
         {tab === "plan" && <GrowthPlan persona={persona} model={model} />}
         {tab === "history" && <HistoryViewer />}
