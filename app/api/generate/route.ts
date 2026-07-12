@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { LRUCache } from "lru-cache";
 import { callOpenRouter, DEFAULT_MODEL } from "@/lib/openrouter";
 import {
   buildTweetPrompt,
@@ -15,6 +16,29 @@ import {
 
 export const runtime = "nodejs";
 
+// Rate limiter: max 10 requests per IP per minute
+const rateLimit = new LRUCache<string, number[]>({
+  max: 500,
+  ttl: 60 * 1000,
+});
+
+function getRateLimitResult(ip: string): { allowed: boolean; remaining: number } {
+  const now = Date.now();
+  const windowMs = 60 * 1000;
+  const maxRequests = 10;
+
+  const timestamps = rateLimit.get(ip) || [];
+  const recent = timestamps.filter((t) => now - t < windowMs);
+
+  if (recent.length >= maxRequests) {
+    return { allowed: false, remaining: 0 };
+  }
+
+  recent.push(now);
+  rateLimit.set(ip, recent);
+  return { allowed: true, remaining: maxRequests - recent.length };
+}
+
 interface Body {
   mode: "tweet" | "reply" | "replyback" | "thread" | "analyze" | "plan";
   input?: string;
@@ -28,6 +52,26 @@ interface Body {
 }
 
 export async function POST(req: NextRequest) {
+  // Rate limit check
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const { allowed, remaining } = getRateLimitResult(ip);
+
+  if (!allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a moment before trying again." },
+      { status: 429 }
+    );
+  }
+
+  // Content-Type validation
+  const contentType = req.headers.get("content-type");
+  if (!contentType || !contentType.includes("application/json")) {
+    return NextResponse.json(
+      { error: "Content-Type must be application/json" },
+      { status: 415 }
+    );
+  }
+
   try {
     let body: Body;
     try {

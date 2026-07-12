@@ -5,8 +5,8 @@ export interface Persona {
 }
 
 export const DEFAULT_PERSONA: Persona = {
-  bio: "Edit your bio in Persona settings — this helps AI write in your voice.",
-  niche: "Edit your niche in settings",
+  bio: "",
+  niche: "",
   tone: "casual",
 };
 
