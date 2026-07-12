@@ -12,7 +12,7 @@ import PersonaSettings from "@/components/PersonaSettings";
 import { DEFAULT_PERSONA, type Persona } from "@/lib/prompts";
 import { DEFAULT_MODEL, FREE_MODELS } from "@/lib/openrouter";
 
-type Tab = "tweet" | "reply" | "replyback" | "plan" | "history" | "besttime";
+type Tab = "tweet" | "reply" | "replyback" | "growthplan" | "history" | "besttime";
 
 export default function Home() {
   const [tab, setTab] = useState<Tab>("tweet");
@@ -20,18 +20,6 @@ export default function Home() {
   const [model, setModel] = useState<string>(DEFAULT_MODEL);
   const [userApiKey, setUserApiKey] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(true);
-
-  const primaryTabs: { id: Tab; label: string }[] = [
-    { id: "tweet", label: "Tweet" },
-    { id: "reply", label: "Reply" },
-    { id: "replyback", label: "Reply-back" },
-  ];
-
-  const secondaryTabs: { id: Tab; label: string }[] = [
-    { id: "plan", label: "Growth plan" },
-    { id: "history", label: "History" },
-    { id: "besttime", label: "Best time" },
-  ];
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">
@@ -54,39 +42,40 @@ export default function Home() {
         defaultOpen={settingsOpen}
       />
 
-      <nav className="mt-6 space-y-2">
-        <div className="flex flex-wrap gap-2">
-          {primaryTabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={
-                tab === t.id
-                  ? "px-5 py-2.5 rounded-full text-sm font-semibold bg-blue-500 text-white shadow-md transition-all duration-200"
-                  : "px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-blue-300 hover:text-blue-600 transition-all duration-200"
-              }
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <hr className="border-slate-100" />
-        <div className="flex flex-wrap gap-4">
-          {secondaryTabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={
-                tab === t.id
-                  ? "text-xs font-medium text-blue-500 border-b-2 border-blue-500 transition-all duration-200"
-                  : "text-xs font-medium text-gray-400 hover:text-gray-600 transition-all duration-200"
-              }
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </nav>
+      {/* Primary tabs */}
+      <div className="flex gap-2 mb-2 mt-6">
+        {(['tweet', 'reply', 'replyback'] as Tab[]).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={tab === t
+              ? "px-5 py-2.5 rounded-full text-sm font-semibold bg-blue-500 text-white shadow-md transition-all duration-200"
+              : "px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-blue-300 hover:text-blue-600 transition-all duration-200"
+            }
+          >
+            {t === 'tweet' ? 'Tweet' : t === 'reply' ? 'Reply' : 'Reply-back'}
+          </button>
+        ))}
+      </div>
+
+      {/* Divider */}
+      <div className="border-t border-gray-200 mb-2" />
+
+      {/* Secondary tabs - centered */}
+      <div className="flex justify-center gap-6 mb-4">
+        {(['growthplan', 'history', 'besttime'] as Tab[]).map((t) => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={tab === t
+              ? "text-xs font-semibold text-blue-500 border-b-2 border-blue-500 pb-0.5 transition-all duration-200"
+              : "text-xs font-medium text-gray-400 hover:text-gray-600 transition-all duration-200"
+            }
+          >
+            {t === 'growthplan' ? 'Growth plan' : t === 'history' ? 'History' : 'Best time'}
+          </button>
+        ))}
+      </div>
 
       <TimeBanner />
 
@@ -100,7 +89,7 @@ export default function Home() {
         {tab === "replyback" && (
           <ReplyBackGenerator persona={persona} model={model} userApiKey={userApiKey} />
         )}
-        {tab === "plan" && <GrowthPlan persona={persona} model={model} userApiKey={userApiKey} />}
+        {tab === "growthplan" && <GrowthPlan persona={persona} model={model} userApiKey={userApiKey} />}
         {tab === "history" && <HistoryViewer />}
         {tab === "besttime" && <BestTime />}
       </section>

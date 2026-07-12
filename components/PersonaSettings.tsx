@@ -40,7 +40,7 @@ export default function PersonaSettings({
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Your API Key
               <span className="ml-2 text-xs text-gray-400 font-normal">
-                openrouter.ai/keys
+                Paste your API key to get started
               </span>
             </label>
             <div className="flex gap-2">
