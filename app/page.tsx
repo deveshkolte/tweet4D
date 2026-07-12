@@ -19,6 +19,7 @@ export default function Home() {
   const [persona, setPersona] = useState<Persona>(DEFAULT_PERSONA);
   const [model, setModel] = useState<string>(DEFAULT_MODEL);
   const [userApiKey, setUserApiKey] = useState("");
+  const [settingsOpen, setSettingsOpen] = useState(true);
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "tweet", label: "Tweet" },
@@ -47,6 +48,7 @@ export default function Home() {
         models={FREE_MODELS}
         apiKey={userApiKey}
         onApiKeyChange={setUserApiKey}
+        defaultOpen={settingsOpen}
       />
 
       <nav className="mt-6 flex flex-wrap gap-2">
@@ -54,11 +56,11 @@ export default function Home() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+            className={
               tab === t.id
-                ? "bg-brand text-white"
-                : "bg-white text-slate-600 hover:bg-slate-100"
-            }`}
+                ? "px-4 py-2 rounded-full text-sm font-semibold bg-blue-500 text-white shadow-sm transition-all duration-200"
+                : "px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800 transition-all duration-200"
+            }
           >
             {t.label}
           </button>
@@ -83,7 +85,7 @@ export default function Home() {
       </section>
 
       <footer className="mt-10 text-center text-xs text-slate-400">
-        Drafts only. Review before posting. Add your OpenRouter key in settings for best results.
+        Drafts only. Review before posting. Add your API key in settings for best results.
       </footer>
     </main>
   );

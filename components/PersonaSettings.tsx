@@ -11,6 +11,7 @@ export default function PersonaSettings({
   models,
   apiKey,
   onApiKeyChange,
+  defaultOpen = false,
 }: {
   persona: Persona;
   onChange: (p: Persona) => void;
@@ -19,8 +20,9 @@ export default function PersonaSettings({
   models: string[];
   apiKey?: string;
   onApiKeyChange: (key: string) => void;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [keyVisible, setKeyVisible] = useState(false);
 
   return (
@@ -36,9 +38,9 @@ export default function PersonaSettings({
         <div className="mt-3 space-y-3">
           <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              OpenRouter API Key
+              Your API Key
               <span className="ml-2 text-xs text-gray-400 font-normal">
-                Get a free key at openrouter.ai/keys
+                Get a free key at openrouter.ai
               </span>
             </label>
             <div className="flex gap-2">
@@ -57,7 +59,7 @@ export default function PersonaSettings({
               </button>
             </div>
             <p className="text-xs text-gray-400 mt-1">
-              Stored in memory only — never sent anywhere except OpenRouter
+              Stored in memory only — never saved or shared
             </p>
           </div>
           <label className="block text-xs font-medium text-slate-500">
